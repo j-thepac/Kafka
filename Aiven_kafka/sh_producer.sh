@@ -10,7 +10,7 @@
   --command-property sasl.mechanism=PLAIN \
   --command-property "sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username=\"${AIVEN_KAFKA_USN}\" password=\"${AIVEN_KAFKA_PASS}\";" \
   --command-property ssl.truststore.type=PEM \
-  --command-property ssl.truststore.location="../ca.pem"
+  --command-property ssl.truststore.location="ca.pem"
 
 
 

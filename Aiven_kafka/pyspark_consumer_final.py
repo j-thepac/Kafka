@@ -32,23 +32,26 @@ df= df.withColumn("data",F.col("value").cast("string"))\
 .withColumn("name",F.col("data.name"))\
 .withColumn("price",F.col("data.price"))
 
-#update , append, complete
-df.writeStream.format("console")\
-    .outputMode("update")\
-    .option("checkpointLocation",project_root / "checkpoint")\
+
+
+output_dir = Path(__file__).resolve().parent / "output_csv"
+checkpoint_dir = Path(__file__).resolve().parent / "checkpoint"
+df.select("name", "price")\
+    .writeStream\
+    .format("csv")\
+    .outputMode("append")\
+    .option("path", str(output_dir))\
+    .option("checkpointLocation", str(checkpoint_dir))\
+    .option("header", "true")\
     .start()\
     .awaitTermination()
 
 
+#----------------------verification--------------
+# update , append, complete
+# df.writeStream.format("console")\
+#     .outputMode("update")\
+#     .option("checkpointLocation",project_root / "checkpoint")\
+#     .start()\
+#     .awaitTermination()
 
-
-# df =df.with
-
-# output_df=df.selectExpr("CAST(key AS STRING) AS key","CAST(value AS STRING) AS value","timestamp")
-
-# query=output_df.writeStream.format("console")\
-#     .trigger(availableNow=True)\
-#     .outputMode("append")\
-#     .start()
-
-# query.awaitTermination()

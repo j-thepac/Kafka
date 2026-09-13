@@ -1,0 +1,32 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Requested local/project artifacts
+.cem/
+.local/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Spark streaming checkpoints and local output
+checkpoint/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Aiven Kafka specific ignores
+ca.pem
+output_csv/
+
