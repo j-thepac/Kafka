@@ -1,5 +1,5 @@
 #!/bin/bash
-#partition2:{"name":"Beans","price":10}
+#partition2:{"name":"Beans","price":10,"ts":"2026-09-14T10:00:00"}
 
 ../../kafka_2.13-4.3.1/bin/kafka-console-producer.sh \
   --bootstrap-server "${AIVEN_KAFKA_BOOTSTRAP}" \

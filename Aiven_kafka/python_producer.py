@@ -2,6 +2,7 @@ from kafka import KafkaProducer
 import os
 import json
 from pathlib import Path
+from datetime import datetime
 
 kp=KafkaProducer(
     bootstrap_servers=os.environ["AIVEN_KAFKA_BOOTSTRAP"],
@@ -14,6 +15,9 @@ kp=KafkaProducer(
     value_serializer=lambda v: json.dumps(v).encode("utf-8"),
 )
 
-kp.send("veg_prices", key="partition1", value={"name": "tomato", "price": 10})
+kp.send("veg_prices", key="partition1", value={"name": "tomato", "price": 10, "ts": "2026-09-14T01:00:00"}) 
+
 kp.flush()
 kp.close()
+
+
