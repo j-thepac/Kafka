@@ -22,8 +22,6 @@
 # partition2:{"name":"Beans","price":10,"ts":"2026-09-14T10:00:15"}
 # partition2:{"name":"Beans","price":10,"ts":"2026-09-14T10:00:25"}
 # partition2:{"name":"Beans","price":20,"ts":"2026-09-14T10:01:00"}
-# partition2:{"name":"Beans","price":20,"ts":"2026-09-14T09:01:00"}
-
-#partition2:{"name":"tomato","price":15,"ts":"2026-09-14T09:00:05"}   ← too late
-# partition2:{"name":"tomato","price":20,"ts":"2026-09-14T10:01:00"}
+# partition2:{"name":"Beans","price":20,"ts":"2026-09-14T09:01:00"} ← too late
+# partition2:{"name":"tomato","price":50,"ts":"2026-09-14T10:02:00"}
 

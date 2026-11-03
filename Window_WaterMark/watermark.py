@@ -15,7 +15,7 @@ df=spark.readStream.format("kafka")\
     .option("kafka.security.protocol","SASL_SSL")\
     .option("kafka.sasl.mechanism","PLAIN")\
     .option("kafka.sasl.jaas.config",f"org.apache.kafka.common.security.plain.PlainLoginModule required username='{os.environ['AIVEN_KAFKA_USN']}' password='{os.environ['AIVEN_KAFKA_PASS']}';")\
-    .option("kafka.ssl.truststore.location",str(Path(__file__).resolve().parent / "ca.pem") )\
+    .option("kafka.ssl.truststore.location","/home/deepak/Programming/Kafka/ca.pem" )\
     .option("kafka.ssl.truststore.type","PEM")\
     .load()
 
