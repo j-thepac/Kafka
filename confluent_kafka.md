@@ -11,6 +11,8 @@
    - Generate APIkey and Secret Pair
 
 ## Code 
+
+###  Read as Batch
 ```
 bootstrap_servers=""
 api_key=""
@@ -27,4 +29,26 @@ sample_batch=(spark.read.format("kafka")
       .option("startingOffsets","earliest")
       .load()
       )
+```
+### Read as Stream
+
+```
+streaming_df=(spark.readStream.format("kafka")
+            .option("kafka.bootstrap.servers",bootstrap_servers)
+            .option("subscribe",topic)
+            .option("kafka.security.protocol", "SASL_SSL")
+            .option("kafka.sasl.mechanism", "PLAIN")
+            .option("kafka.sasl.jaas.config", jaas_config)
+            .option("startingOffsets","earliest")
+            .load()
+)
+
+from pyspark.sql.functions import col
+streaming_query=(streaming_df.select(col("value").cast("string"))
+               .writeStream.format("delta")
+               .outputMode("Append")
+               .option("checkpointLocation", "/Volumes/finguard/source/transactions/checkpoint/")
+               .trigger(availableNow=True)
+               .toTable("finguard.bronze.transactions_streaming_test")
+)
 ```
