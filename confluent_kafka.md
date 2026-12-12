@@ -8,16 +8,12 @@
 
 ## Code 
 ```
-import json
-kafka_connection_json=dbutils.secrets.get(scope="finguard-scope",key="kafka_connection_details")
-kafka_config=json.loads(kafka_connection_json)
-bootstrap_servers=kafka_config['bootstrap_servers']
-api_key=kafka_config['api_key']
-api_secret=kafka_config['api_secret']
-topic=kafka_config['topic']
+bootstrap_servers=""
+api_key=""
+api_secret=""
+topic=""
 
 jaas_config=f'kafkashaded.org.apache.kafka.common.security.plain.PlainLoginModule required username="{api_key}" password="{api_secret}";'
-
 sample_batch=(spark.read.format("kafka")
       .option("kafka.bootstrap.servers",bootstrap_servers)
       .option("subscribe",topic)
