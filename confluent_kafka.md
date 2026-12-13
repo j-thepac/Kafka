@@ -47,7 +47,7 @@ from pyspark.sql.functions import col
 streaming_query=(streaming_df.select(col("value").cast("string"))
                .writeStream.format("delta")
                .outputMode("Append")
-               .option("checkpointLocation", "/Volumes/finguard/source/transactions/checkpoint/")
+               .option("checkpointLocation", "/Volumes/finguard/source/transactions/checkpoint/") # Increamental Load
                .trigger(availableNow=True)
                .toTable("finguard.bronze.transactions_streaming_test")
 )
